@@ -35,3 +35,35 @@
     transform: rotate(360deg);
   }
 }
+
+.movies {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+}
+
+.child {
+  width: 20%;
+  padding-top: 1px;
+  p{margin: 0px}
+  img{padding-bottom: 0px}
+}
+
+img:hover{
+  transform: scale(1.2);
+}
+
+
+@media(max-width: 800px) {
+  .movies {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .child {
+    width: 80%;
+    img{width:50%;height:75%}
+  }
+}
