@@ -1,11 +1,10 @@
 # Devenv
+devenv.*
 .devenv*
-devenv.local.nix
 
 # direnv + devenv
 .direnv
 .envrc
-devenv.*
 
 # pre-commit
 .pre-commit-config.yaml
