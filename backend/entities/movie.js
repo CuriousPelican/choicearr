@@ -5,52 +5,50 @@ const Movie = new typeorm.EntitySchema({
   columns: {
     id: {
       primary: true,
-      type: Number,
-      generated: true,
+      type: "int",
     },
     title: {
-      type: String,
+      type: "varchar",
     },
     release_date: { 
-      type: Date,
+      type: "date",
     },
     overview: {
-      type: String,
+      type: "text",
       nullable: true,
     },
     adult: {
-      type: Boolean,
+      type: "boolean",
       default: true,
     },
     backdrop_path: {
-      type: String,
+      type: "varchar",
       nullable: true,
     },
     poster_path: {
-      type: String,
+      type: "varchar",
       nullable: true,
     },
     original_language: {
-      type: String,
+      type: "varchar",
       default: "en",
     },
     genre_ids: {
-      type: Number,
+      type: "int",
       array: true,
       nullable: true,
     },
     popularity: {
-      type: Number,
+      type: "float",
     },
     vote_average: {
-      type: Number,
+      type: "float",
       nullable: true,
     },
     vote_count: {
-      type: Number,
+      type: "int",
       default: 0,
     },
-
   },
 });
 
