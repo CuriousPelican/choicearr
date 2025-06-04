@@ -5,7 +5,7 @@ import axios, {isCancel, AxiosError} from 'axios';
 import useFetchMovies from './useFetchMovies'
 
 function Home() {
-  const [movieName, setMovieName] = useState(''); 
+  const [movieName, setMovieName] = useState('');
 
   const {movies, fetchMovies} = useFetchMovies();
   

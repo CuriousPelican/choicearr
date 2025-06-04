@@ -4,21 +4,18 @@ import axios from 'axios';
 const API_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxZjlmNjAwMzY4MzMzODNkNGIwYjNhNzJiODA3MzdjNCIsInN1YiI6IjY0NzA5YmE4YzVhZGE1MDBkZWU2ZTMxMiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.Em7Y9fSW94J91rbuKFjDWxmpWaQzTitxRKNdQ5Lh2Eo"
 
 
-export function useFetchMovies(){
- 
-  const [movies, setMovies] = useState([]);
+export function useFetchMovie(movieId){
+  const [movie, setMovie] = useState(null);
 
-  function fetchMovies(){
+  function fetchMovie(){
     axios
     .get(
-      `${import.meta.env.VITE_BACKEND_URL}/movies`,
+      `${import.meta.env.VITE_BACKEND_URL}/movies/${movieId}`,
       {headers: {'accept': 'application/json', 'Authorization': 'Bearer ' + API_KEY}}
     )
     .then(
       (response) => {
-        console.log(response.data.movies);
-
-        setMovies(response.data.movies);
+        setMovie(response.data.movie);
       }
     )
     .catch(
@@ -26,10 +23,10 @@ export function useFetchMovies(){
     )
   }
 
-  useEffect(fetchMovies, []);
+  useEffect(fetchMovie, []);
 
-  return {movies, fetchMovies};
+  return {movie, fetchMovie};
 }
 
-export default useFetchMovies;
+export default useFetchMovie;
 

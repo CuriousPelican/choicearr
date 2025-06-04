@@ -10,7 +10,7 @@ export default function getFilms(){
                     accept: 'application/json',
                     Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxZjlmNjAwMzY4MzMzODNkNGIwYjNhNzJiODA3MzdjNCIsInN1YiI6IjY0NzA5YmE4YzVhZGE1MDBkZWU2ZTMxMiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.Em7Y9fSW94J91rbuKFjDWxmpWaQzTitxRKNdQ5Lh2Eo'
                     }
-                 ,params: {language: 'en-US', page: '500'},}
+                 ,params: {language: 'en-US', page: '1'},}
             )
             .then(res => {console.log("le résultat de la requête GET est ", res.data.results)
                           setMovies(res.data.results)})
@@ -19,5 +19,4 @@ export default function getFilms(){
         }
     useEffect(get,[])
     return {movies,get}
-    
 }
