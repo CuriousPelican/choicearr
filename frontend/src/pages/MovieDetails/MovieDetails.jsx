@@ -38,7 +38,6 @@ function MovieDetails() {
         <div className="w-full md:w-2/3 md:pl-8">
           <h1 className="text-3xl font-bold mb-4">{movie.title}</h1>
           <p className="text-gray-600 mb-4">{movie.overview}</p>
-
           <div className="mb-4">
             <span className="font-bold">Release Date:</span> {new Date(movie.release_date).toLocaleDateString()}
           </div>
