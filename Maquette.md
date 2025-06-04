@@ -45,6 +45,12 @@ On peut obtenir les keywords et le cast aussi, il existe une requeste pour avoir
 
 ## Tables notes
 
-| userid | movieid | grade |
-| ------ | ------- | ----- |
-| int    | int     | int   |
+| user_id | movie_id | grade |
+| ------- | -------- | ----- |
+| int     | int      | int   |
+
+## Table recommendations
+
+| user_id | movie_id | score |
+| ------- | -------- | ----- |
+| int     | int      | float |
