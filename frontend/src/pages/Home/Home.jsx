@@ -82,9 +82,9 @@ function Home() {
 
       <label htmlFor="sorting">Trier par:</label>
       <select onChange={(event) => setSortingMethod(event.target.value)}>
+        <option value='most_popular'>Popularité</option>
         <option value='most_relevant'>Pertinence</option>
         <option value='most_recent'>Date de sortie</option>
-        <option value='most_popular'>Popularité</option>
         <option value='most_reviewed'>Nombre d'avis</option>
         <option value='most_liked'>Note moyenne</option>
 
