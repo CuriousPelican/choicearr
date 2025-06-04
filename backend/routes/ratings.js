@@ -22,9 +22,10 @@ router.post('/rate',
       .then( (savedRating) => 
         res.status(201).json({message: "Rating added successfully", id: savedRating.id})
       )
-      .catch((error) => 
-        console.error(error); res.status(500).json({message:"Something went wrong"})
-      );
+      .catch((error) => { 
+        console.error(error); 
+        res.status(500).json({message:"Something went wrong"})
+      });
     
   }
 );
