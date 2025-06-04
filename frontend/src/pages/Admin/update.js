@@ -22,6 +22,7 @@ export function updateFilm(){
             })
             .then(function(res){
                 console.log("Le résultat de la requête POST est",res)
+                console.log(movies, "la")
             })
             .catch(function(error){
                 console.log(error)

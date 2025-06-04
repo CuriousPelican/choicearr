@@ -4,7 +4,8 @@ import axios from 'axios';
 const API_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxZjlmNjAwMzY4MzMzODNkNGIwYjNhNzJiODA3MzdjNCIsInN1YiI6IjY0NzA5YmE4YzVhZGE1MDBkZWU2ZTMxMiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.Em7Y9fSW94J91rbuKFjDWxmpWaQzTitxRKNdQ5Lh2Eo"
 
 
-export function useFetchMovies(){
+
+export function useFetchMovies(moviesQuantity){
  
   const [movies, setMovies] = useState([]);
 
@@ -12,13 +13,14 @@ export function useFetchMovies(){
     axios
     .get(
       `${import.meta.env.VITE_BACKEND_URL}/movies`,
-      {headers: {'accept': 'application/json', 'Authorization': 'Bearer ' + API_KEY}}
+      {headers: {'accept': 'application/json', 'Authorization': 'Bearer ' + API_KEY}
+      }
     )
     .then(
       (response) => {
-        console.log(response.data.movies);
-
-        setMovies(response.data.movies);
+        console.log(response.data.movies,"réponse après requête au backend");
+        
+        setMovies(response.data.movies.slice(0,moviesQuantity));
       }
     )
     .catch(
@@ -26,7 +28,7 @@ export function useFetchMovies(){
     )
   }
 
-  useEffect(fetchMovies, []);
+  useEffect(fetchMovies,[moviesQuantity]);
   
   return {movies, fetchMovies};
 }
