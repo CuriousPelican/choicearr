@@ -1,0 +1,10 @@
+# Devenv
+devenv.*
+.devenv*
+
+# direnv + devenv
+.direnv
+.envrc
+
+# pre-commit
+.pre-commit-config.yaml

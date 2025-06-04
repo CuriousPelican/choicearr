@@ -11,7 +11,8 @@ export function useFetchMovies(){
   function fetchMovies(){
     axios
     .get(
-      `${import.meta.env.VITE_BACKEND_URL}/movies`
+      `${import.meta.env.VITE_BACKEND_URL}/movies`,
+      {headers: {'accept': 'application/json', 'Authorization': 'Bearer ' + API_KEY}}
     )
     .then(
       (response) => {
