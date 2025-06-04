@@ -28,19 +28,19 @@ router.post('/new', function (req, res){
     console.log(req.body);
     const movieRepository = appDataSource.getRepository(Movie);
     const newMovie = movieRepository.create({
-            title:req.title,
-            adult:req.adult,
-            backdrop_path:req.backdrop_path,
-            genre_ids:req.genre_ids,
-            id:req.id,
-            original_language:req.original_language,
-            original_title:req.original_title,
-            overview:req.overview,
-            popularity:req.popularity,
-            poster_path:req.poster_path,
-            release_date:req.release_date,
-            vote_average:req.vote_average,
-            vote_count:req.vote_count,
+            title:req.body.title,
+            adult:req.body.adult,
+            backdrop_path:req.body.backdrop_path,
+            genre_ids:req.body.genre_ids,
+            id:req.body.id,
+            original_language:req.body.original_language,
+            original_title:req.body.original_title,
+            overview:req.body.overview,
+            popularity:req.body.popularity,
+            poster_path:req.body.poster_path,
+            release_date:req.body.release_date,
+            vote_average:req.body.vote_average,
+            vote_count:req.body.vote_count,
     });
 
     movieRepository
@@ -58,6 +58,7 @@ router.post('/new', function (req, res){
             message: `Movie with id "${newUser.id}" already exists`,
           });
         } else {
+          console.log(error)
           res.status(500).json({ message: 'Error while creating the movie' });
         }
       });
