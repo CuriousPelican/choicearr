@@ -11,14 +11,14 @@ export function useFetchMovies(){
   function fetchMovies(){
     axios
     .get(
-      'https://api.themoviedb.org/3/movie/popular?language=en-US&page=1',
+      `${import.meta.env.VITE_BACKEND_URL}/movies`,
       {headers: {'accept': 'application/json', 'Authorization': 'Bearer ' + API_KEY}}
     )
     .then(
       (response) => {
-        console.log(response.data.results);
+        console.log(response.data.movies);
 
-        setMovies(response.data.results);
+        setMovies(response.data.movies);
       }
     )
     .catch(

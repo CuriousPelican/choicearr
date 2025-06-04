@@ -25,7 +25,7 @@ function Home() {
   ).map(
     (movie) => 
       <div key={movie.id} class="child">
-        <img src={"https://image.tmdb.org/t/p/w500"+movie.poster_path} height="150" width="100"></img>
+        <img src={"https://image.tmdb.org/t/p/w500"+movie.poster_path} alt="failed to load image" height="150" width="100"></img>
         <h3>{movie.title}</h3>
 
       </div>
