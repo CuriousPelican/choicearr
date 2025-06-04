@@ -1,4 +1,3 @@
-import logo from './logo.svg';
 import './Home.css';
 import {useState, useEffect} from 'react';
 import axios, {isCancel, AxiosError} from 'axios';
@@ -62,7 +61,7 @@ function Home() {
 
       </div>
     )
-  
+
 
 
   return (
@@ -73,8 +72,8 @@ function Home() {
         </h1>
       </header>
 
-      <input 
-        type="text" 
+      <input
+        type="text"
         value={movieName}
         onChange={event => setMovieName(event.target.value)}
         placeholder="Rechercher un film..."
