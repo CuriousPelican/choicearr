@@ -23,9 +23,16 @@
   - films likes
   - gestion compte (changer email, username, password)
 
+# Fetures and bugs
+
 Features possibles:
 
 - trakt.tv: possibilite de voir ses films vus, quand
+
+Bugs:
+
+- recherche que parmis les films affiches
+- contenu adulte vaaaaaaaaaachement filtre
 
 # DB
 
