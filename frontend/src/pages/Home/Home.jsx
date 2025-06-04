@@ -37,7 +37,6 @@ function Home() {
     (movie) => 
       <div key={movie.id} className="child">
         <a href={"https://www.themoviedb.org/movie/"+movie.id}>
-          <img src={"https://image.tmdb.org/t/p/w500"+movie.poster_path} height="150" width="100"></img>
         </a>
         <h3>{movie.title}</h3>
 

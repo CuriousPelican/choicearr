@@ -1,0 +1,50 @@
+## Structure pages
+
+- Page accueil
+
+  - Top films par popularité TMDB
+  - Tri par note TMDB / nb notes TMDB
+  - Recherche dans les titres
+  - Tri par pertinence (recommendation)
+  - Recherche dans les desc
+
+- Page par film
+
+  - Details
+  - like/dislike (ou un systeme de notation)
+
+- Login / Register
+
+- Admin
+
+  - Mettre a jour (les non mis a jour voient leur popularite mise a 0)
+
+- Page perso
+  - films likes
+  - gestion compte (changer email, username, password)
+
+Features possibles:
+
+- trakt.tv: possibilite de voir ses films vus, quand
+
+# DB
+
+## Table Movies
+
+| adult | backdrop_path | genre_ids | id  | original_language | original_title | overview | popularity | poster_path | release_date | title | vote_average | vote_count |
+| ----- | ------------- | --------- | --- | ----------------- | -------------- | -------- | ---------- | ----------- | ------------ | ----- | ------------ | ---------- |
+| bool  | string        | array:int | int | str               | str            | str      | float      | str         | date         | str   | float        | float      |
+
+On peut obtenir les keywords et le cast aussi, il existe une requeste pour avoir les recommendation ou films similaires
+
+## Table Users
+
+| id  | username | email | hash |
+| --- | -------- | ----- | ---- |
+| int | str      | str   | str  |
+
+## Tables notes
+
+| userid | movieid | grade |
+| ------ | ------- | ----- |
+| int    | int     | int   |
