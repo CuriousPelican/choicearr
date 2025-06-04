@@ -8,7 +8,7 @@ const router = express.Router();
 
 router.post('/rate',
   (req, res) => {
-    console.log('leaving review: ' + req.body);
+    console.log(req.body);
     const ratingRepository = appDataSource.getRepository(UserRating);
     const newRating = ratingRepository.create({
       user_id: req.body.user_id,
