@@ -19,7 +19,7 @@ router.get('/:movieId',
     appDataSource
     .getRepository(Movie)
     .find({where: {id: req.params.movieId}})
-    .then((movie) => movie[0]? res.json({movie : movie}).status(200) : res.status(404).json({message:'404'}))
+    .then((movie) => movie[0]? res.json({movie : movie[0]}).status(200) : res.status(404).json({message:'404'}))
     .catch(() => res.json({message: 'Something went wrong'}).status(500));
   }
 );
