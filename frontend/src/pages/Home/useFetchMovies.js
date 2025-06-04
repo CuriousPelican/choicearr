@@ -27,7 +27,7 @@ export function useFetchMovies(){
   }
 
   useEffect(fetchMovies, []);
-
+  
   return {movies, fetchMovies};
 }
 
