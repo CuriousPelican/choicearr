@@ -8,12 +8,11 @@ function Home() {
   const [movieName, setMovieName] = useState(''); 
 
   const {movies, fetchMovies} = useFetchMovies();
-
+  
   const titlesList = movies.map(
     (movie) => 
       <div key={movie.id} class="child">
         <a href={"https://www.themoviedb.org/movie/"+movie.id}>
-          <img src={"https://image.tmdb.org/t/p/w500"+movie.poster_path} height="150" width="100"></img>
         </a>
         <h3>{movie.title}</h3>
 
@@ -25,7 +24,6 @@ function Home() {
   ).map(
     (movie) => 
       <div key={movie.id} class="child">
-        <img src={"https://image.tmdb.org/t/p/w500"+movie.poster_path} height="150" width="100"></img>
         <h3>{movie.title}</h3>
 
       </div>

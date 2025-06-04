@@ -28,8 +28,19 @@ router.post('/new', function (req, res){
     console.log(req.body);
     const movieRepository = appDataSource.getRepository(Movie);
     const newMovie = movieRepository.create({
-      name: req.body.name,
-      release_date: req.body.release_date,
+            title:req.title,
+            adult:req.adult,
+            backdrop_path:req.backdrop_path,
+            genre_ids:req.genre_ids,
+            id:req.id,
+            original_language:req.original_language,
+            original_title:req.original_title,
+            overview:req.overview,
+            popularity:req.popularity,
+            poster_path:req.poster_path,
+            release_date:req.release_date,
+            vote_average:req.vote_average,
+            vote_count:req.vote_count,
     });
 
     movieRepository

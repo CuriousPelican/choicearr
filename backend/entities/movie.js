@@ -13,6 +13,7 @@ const Movie = new typeorm.EntitySchema({
     },
     release_date: { type: Date },
   },
+  
 });
 
 export default Movie;
