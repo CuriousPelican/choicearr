@@ -4,12 +4,18 @@ import {useState, useEffect} from 'react';
 import axios, {isCancel, AxiosError} from 'axios';
 import useFetchMovies from './useFetchMovies';
 
+
+
 function Home() {
+  const [movieQuantity,setMovieQuantity]=useState(20)
   const [movieName, setMovieName] = useState(''); 
   const [showAdultContent, setShowAdultContent] = useState(false);
   const [sortingMethod, setSortingMethod] = useState('most_relevant');
-  const {movies, fetchMovies} = useFetchMovies();
+  const {movies, fetchMovies} = useFetchMovies(movieQuantity);
 
+  function changeMovieQuantity(){
+    setMovieQuantity(prev=>prev+20)
+  }
   function getSortingFunction(sortingMethod){
     //returns a function from a string, basically a big switch statement
     
@@ -93,7 +99,8 @@ function Home() {
       <p>showAdultContent is set to {showAdultContent?'true':'false'}</p>
       <p>sortingMethod is set to {sortingMethod}</p>
       <div className="movies">{filteredMovies}</div>
-
+      <button onClick={()=>{changeMovieQuantity();
+      }}>Voir plus</button>
     </div>
   );
 }
