@@ -1,6 +1,6 @@
 import express from 'express';
-import {appDataSource} from '../datasource.js'
-import Movie from '../entities/movie.js'
+import {appDataSource} from '../datasource.js';
+import Movie from '../entities/movie.js';
 
 const router = express.Router();
 
