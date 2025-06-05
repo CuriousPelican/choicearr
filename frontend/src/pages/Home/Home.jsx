@@ -2,7 +2,7 @@ import './Home.css';
 import {useState, useEffect} from 'react';
 import axios, {isCancel, AxiosError} from 'axios';
 import useFetchMovies from './useFetchMovies';
-
+import Movies from '../../components/Movies/movies';
 
 
 function Home() {
@@ -43,35 +43,29 @@ function Home() {
   )
   .filter((movie) => showAdultContent? true : !(movie.adult))
   .sort(getSortingFunction(sortingMethod))
-  .map(
-    (movie) => 
-      <div key={movie.id} className="child">
-        <a href={`/details/${movie.id}`}>
-          <img src={"https://image.tmdb.org/t/p/w500"+movie.poster_path} alt="failed to load image" height="150" width="100"></img>
-          <h3>{movie.title}</h3>
-        </a>
-      </div>
-    )
+  
 
 
 
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1>
-          Liste des films
-        </h1>
-      </header>
-
+      
+      <div className="App">
+      <div className='background'>
+      <h1>Discover film and explore series</h1>
+      <div className='searchbar'>
       <input
         type="text"
         value={movieName}
         onChange={event => setMovieName(event.target.value)}
         placeholder="Rechercher un film..."
+        className='search'
       />
 
-      <label htmlFor="sorting">Trier par:</label>
-      <select onChange={(event) => setSortingMethod(event.target.value)}>
+      <label htmlFor="sorting" className='tri'>Tri par:</label>
+      
+      
+      <label  htmlFor="adult_filter" className='adult-filter'>Afficher le contenu adulte</label>
+      <select onChange={(event) => setSortingMethod(event.target.value)} className='filtre'>
         <option value='most_popular'>Popularité</option>
         <option value='most_relevant'>Pertinence</option>
         <option value='most_recent'>Date de sortie</option>
@@ -79,16 +73,10 @@ function Home() {
         <option value='most_liked'>Note moyenne</option>
 
       </select>
-
-      <label htmlFor="adult_filter">Afficher le contenu adulte</label>
       <input type="checkbox" onChange={() => setShowAdultContent(!showAdultContent)}/>
-
-
-
-      <p>{movieName}</p>
-      <p>showAdultContent is set to {showAdultContent?'true':'false'}</p>
-      <p>sortingMethod is set to {sortingMethod}</p>
-      <div className="movies">{filteredMovies}</div>
+      </div>
+      </div>
+      <div className="movies">{filteredMovies.map((movie)=><Movies movies={movie}></Movies>)}</div>
       <button onClick={()=>{changeMovieQuantity();
       }}>Voir plus</button>
     </div>
