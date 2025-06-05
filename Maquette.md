@@ -29,20 +29,19 @@ Features possibles:
 
 - trakt.tv: possibilite de voir ses films vus, quand
 
-Bugs:
+Bugs/ToDo:
 
-- recherche que parmis les films affiches
-- contenu adulte vaaaaaaaaaachement filtre
+- recherche que parmi les films affiches
+- informer et bloquer la maj du banckend losrqu'il tourne
+- passer en env API key
 
 # DB
 
 ## Table Movies
 
-| adult | backdrop_path | genre_ids | id  | original_language | original_title | overview | popularity | poster_path | release_date | title | vote_average | vote_count |
-| ----- | ------------- | --------- | --- | ----------------- | -------------- | -------- | ---------- | ----------- | ------------ | ----- | ------------ | ---------- |
-| bool  | string        | array:int | int | str               | str            | str      | float      | str         | date         | str   | float        | float      |
-
-On peut obtenir les keywords et le cast aussi, il existe une requeste pour avoir les recommendation ou films similaires
+| adult | backdrop_path | genre_ids | id  | original_language | original_title | overview | popularity | poster_path | release_date | title | vote_average | vote_count | keyword_ids | director |
+| ----- | ------------- | --------- | --- | ----------------- | -------------- | -------- | ---------- | ----------- | ------------ | ----- | ------------ | ---------- | ----------- | -------- |
+| bool  | string        | array:int | int | str               | str            | str      | float      | str         | date         | str   | float        | float      | json_object | string   |
 
 ## Table Users
 
