@@ -22,5 +22,4 @@ export default function getFilms(){
         }}
     useEffect(get,[])
     return {movies,get}
-    
 }

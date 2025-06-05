@@ -1,4 +1,3 @@
-import logo from './logo.svg';
 import './Home.css';
 import {useState, useEffect} from 'react';
 import axios, {isCancel, AxiosError} from 'axios';
@@ -39,16 +38,6 @@ function Home() {
     return (movie1, movie2) => 0;
   }
 
-  const titlesList = movies.map(
-    (movie) => 
-      <div key={movie.id} className="child">
-        <a href={"https://www.themoviedb.org/movie/"+movie.id}>
-        </a>
-        <h3>{movie.title}</h3>
-
-      </div>
-  );
-
   const filteredMovies = movies.filter(
     (movie) => movieName? movie.title.toLowerCase().includes(movieName.toLowerCase()) : true
   )
@@ -57,12 +46,13 @@ function Home() {
   .map(
     (movie) => 
       <div key={movie.id} className="child">
-        <img src={"https://image.tmdb.org/t/p/w500"+movie.poster_path} alt="failed to load image" height="150" width="100"></img>
-        <h3>{movie.title}</h3>
-
+        <a href={`/details/${movie.id}`}>
+          <img src={"https://image.tmdb.org/t/p/w500"+movie.poster_path} alt="failed to load image" height="150" width="100"></img>
+          <h3>{movie.title}</h3>
+        </a>
       </div>
     )
-  
+
 
 
   return (
@@ -73,8 +63,8 @@ function Home() {
         </h1>
       </header>
 
-      <input 
-        type="text" 
+      <input
+        type="text"
         value={movieName}
         onChange={event => setMovieName(event.target.value)}
         placeholder="Rechercher un film..."

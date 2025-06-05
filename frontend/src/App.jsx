@@ -5,6 +5,8 @@ import Layout from './components/Layout/Layout';
 import Counter from './pages/Counter/Counter';
 import Users from './pages/Users/Users';
 import AdminPage from './pages/Admin/adminpage';
+import MovieDetails from './pages/MovieDetails/MovieDetails';
+
 function App() {
   return (
     <Layout>
@@ -14,6 +16,7 @@ function App() {
         <Route path="users" element={<Users />} />
         <Route path="about" element={<About />} />
         <Route path="admin" element={<AdminPage/>}/>
+        <Route path="details/:movieId" element={<MovieDetails />} />
       </Routes>
     </Layout>
   );
