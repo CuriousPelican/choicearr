@@ -54,3 +54,18 @@ On peut obtenir les keywords et le cast aussi, il existe une requeste pour avoir
 | user_id | movie_id | score |
 | ------- | -------- | ----- |
 | int     | int      | float |
+
+
+
+
+# Liste de priorité pour la recommandation
+- calcul de la matrice de similarité de toout les films entre eux 
+- on prend les films notés par l'uilisateur (les dix mieux notés) et on retire les films les plus similaires (environ 30 par film)
+- on pondère par la note donnée par l'utilisateur (on multiplie score de similarité par note de référence )
+
+pour la similarité entre 2 films:
+- realisateur
+- mot clé
+- genre
+- langue d'origine
+
