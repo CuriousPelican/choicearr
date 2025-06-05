@@ -1,8 +1,9 @@
 import axios from "axios";
-import getFilms from "./getfilms.js";
+import useUpdateBackend from "./useUpdateBackend.js";
+
 
 export function updateFilm(){
-    const {movies,get}=getFilms()
+    const {movies,get}=useUpdateBackend()
     function update(){
         movies.map(movie=>
             axios.post("http://localhost:8000/movies/new",{
@@ -19,6 +20,8 @@ export function updateFilm(){
                 release_date:movie.release_date,
                 vote_average:movie.vote_average,
                 vote_count:movie.vote_count,
+                keyword_ids:movie.keyword_ids,
+                director:movie.director,
             })
             .then(function(res){
                 console.log("Le résultat de la requête POST est",res)
