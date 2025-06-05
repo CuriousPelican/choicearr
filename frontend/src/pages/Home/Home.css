@@ -1,3 +1,4 @@
+
 .App {
   text-align: center;
 }
@@ -41,19 +42,58 @@
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-evenly;
+  column-gap: 7px;
+  row-gap:40px;
+  padding-top: 30px;
 }
 
-.child {
-  width: 20%;
-  padding-top: 1px;
-  p{margin: 0px}
-  img{padding-bottom: 0px}
+h1{
+  text-align: left;
+  padding-left: 10px;
+  font-size: xx-large;
+  font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  padding-left: 30px;
+  font-weight: 500;
+  padding-top: 15px;
+}
+.background{
+  margin-top: 10px;
+  display: block;
+  background-image: url("../../../images/Capture\ d’écran\ 2025-06-05\ à\ 1\ \(1\).png");
+  height: 200px;
 }
 
-img:hover{
-  transform: scale(1.2);
+.searchbar{
+  padding-left: 30px;
+  display: grid; 
+  grid-template-columns: 1fr 30rem 15rem;
+  grid-template-rows: 1fr 1fr;
+  padding-top: 5px;
+  padding-bottom: 50px;
+  column-gap: 30px;
+  color: #282c34;
 }
+.search{
+  grid-row: 1/-1;
+  border-radius: 15px;
+  background-color: aliceblue;
+  color: black;
+}
+.filtre{
+  width:50%;
+  text-align:left;
+  font-weight: 600;
 
+}
+.tri{
+  text-align: left;
+  font-weight: 600;
+  font-size: large;
+}
+.adult-filter{
+  font-weight: 600;
+  color:aliceblue
+}
 
 @media(max-width: 800px) {
   .movies {
@@ -66,4 +106,12 @@ img:hover{
     width: 80%;
     img{width:50%;height:75%}
   }
+}
+
+button{
+  background-color: aliceblue;
+  color: #282c34;
+  border-radius: 3px;
+  margin-bottom: 10px;
+  width: 100px;
 }
