@@ -1,6 +1,11 @@
 import express from 'express';
 import { appDataSource } from '../datasource.js';
 import User from '../entities/user.js';
+import Movie from '../entities/movie.js';
+import UserRating from '../entities/user_rating.js';
+import UserRelevance from '../entities/user_relevance.js';
+import relevance from '../relevance.js';
+
 
 const router = express.Router();
 
@@ -12,6 +17,40 @@ router.get('/', function (req, res) {
       res.json({ users: users });
     });
 });
+
+router.get(
+  '/recommend/:userId',
+  (req, res) => {    
+    const relevanceRepository = appDataSource
+      .getRepository(UserRelevance)
+
+    let ratingsList = []; //required to avoid shenanigans with promises
+    
+    const ratings = appDataSource
+      .getRepository(UserRating)
+      .find({user_id: req.params.userId})
+      .then((rating) => ratingsList = rating);
+
+    const movies = appDataSource.getRepository(Movie)
+      .find({})
+      .then(async (movies) => {
+        relevanceRepository.delete({user_id: req.params.userId});
+        for(let i=0;i<movies.length;i++){
+          const newRelevance = relevanceRepository.create({
+            user_id: req.params.userId,
+            movie_id: movies[i].id,
+            relevance: await relevance(movies[i], ratingsList),
+          });
+          console.log(relevance(movies[i], ratingsList));
+          console.log(newRelevance);
+          console.log(ratingsList);
+          relevanceRepository
+            .save(newRelevance);
+        }
+        res.json({movies: movies}).status(201);
+      });
+  }
+);
 
 router.post('/new', function (req, res) {
   const userRepository = appDataSource.getRepository(User);

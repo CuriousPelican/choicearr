@@ -15,7 +15,6 @@ router.post('/rate',
       movie_id: req.body.movie_id,
       rating: req.body.rating,
     });
-    if (newRating.rating < 0 || newRating.rating > 4) throw new ValueError("rating must be from 0 to 4");
     
     ratingRepository
       .save(newRating)

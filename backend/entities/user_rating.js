@@ -16,7 +16,6 @@ const UserRating = new typeorm.EntitySchema({
     },
     rating: {
       type: "int",
-      check: "rating in (0, 1, 2, 3, 4)",
     }
   }
 });
