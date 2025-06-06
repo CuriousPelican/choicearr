@@ -1,4 +1,24 @@
-# centrale-ei-web
+# Choicearr
+
+Choicearr is a recommendation system from movies using the TMDB database.
+
+<div align="center">
+  <img src="./images/homepage.png" alt="Home Image" width="60%">
+</div>
+
+<div align="center">
+  <img src="./images/register.png" alt="Register Image" width="30%">
+  <img src="./images/details.png" alt="Details Image" width="30%">
+</div>
+
+It is based on a ExpressJS React Tailwind and is still very much a WIP (probably ever will, auth not working and recommendations are for the leaast, simple).
+If you want to try it here are the instructions
+
+# Installation
+
+## Prerequises
+
+- NodeJS
 
 ## Backend
 
@@ -22,18 +42,6 @@ npm run migration:run
 npm run dev
 ```
 
-### Start for production
-
-```
-npm run start
-```
-
-### Lint and fix files
-
-```
-npm run lint
-```
-
 ## Frontend
 
 ### Project setup
@@ -47,16 +55,4 @@ npm install
 
 ```
 npm run dev
-```
-
-### Compile and minifiy for production
-
-```
-npm run build
-```
-
-### Lint and fix files
-
-```
-npm run lint
 ```
