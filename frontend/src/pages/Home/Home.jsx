@@ -95,7 +95,7 @@ function Home() {
       </div>
       </div>
       <div className="movies">{filteredMovies.map((movie)=><Movies movies={movie}></Movies>)}</div>
-      <button onClick={()=>{changeMovieQuantity();
+      <button className='buttonStyle' onClick={()=>{changeMovieQuantity();
       }}>Voir plus</button>
     </div>
   );
