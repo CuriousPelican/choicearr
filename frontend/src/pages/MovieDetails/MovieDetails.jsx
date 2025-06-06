@@ -28,7 +28,7 @@ function MovieDetails() {
   useEffect(() => {
     const fetchUserRating = async () => {
       try {
-        const response = await axios.get(`http://localhost:8000/ratings/rate/${userId}/${movieId}`);
+        const response = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/ratings/rate/${userId}/${movieId}`);
 
         if (response.data.rating !== null) {
           setSliderValue(response.data.rating);
