@@ -5,7 +5,8 @@ import Movie from '../entities/movie.js';
 import UserRating from '../entities/user_rating.js';
 import UserRelevance from '../entities/user_relevance.js';
 import relevance from '../relevance.js';
-
+import bcrypt from 'bcryptjs'
+const salt= "$2a$10$CwTycUXWue0Thq9StjUM0u"
 
 const router = express.Router();
 
@@ -18,6 +19,14 @@ router.get('/', function (req, res) {
     });
 });
 
+router.get('/login/:prenom', function (req, res) {
+  appDataSource
+    .getRepository(User)
+    .find({where :{firstname: req.params.prenom}})
+    .then(function (users) {
+      res.json({ users: users });
+    });
+});
 router.get(
   '/recommend/:userId',
   (req, res) => {    
@@ -83,6 +92,7 @@ router.post('/new', function (req, res) {
     email: req.body.email,
     firstname: req.body.firstname,
     lastname: req.body.lastname,
+    hashedpassword: bcrypt.hashSync(req.body.hashedpassword,salt)
   });
 
   userRepository
@@ -100,6 +110,7 @@ router.post('/new', function (req, res) {
           message: `User with email "${newUser.email}" already exists`,
         });
       } else {
+        console.log(req.body)
         res.status(500).json({ message: 'Error while creating the user' });
       }
     });
