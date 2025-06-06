@@ -13,7 +13,10 @@ const TMDB_HEADERS = {
 const delay = (ms) => new Promise(res => setTimeout(res, ms));
 
 async function updateMovies(req, res) {
-  const nb_pages = 50;
+
+  await appDataSource.getRepository(Movie).clear();
+
+  const nb_pages = 2;
   const allMovies = [];
 
   const limit = pLimit(5); // Limit concurrent movie detail fetches
