@@ -37,7 +37,7 @@ export async function relevance(movie, ratings){
       .getRepository(Movie)
       .find({where: {id: ratings[i].movie_id}})
       .then((referenceMovie) => {
-        new_score = similarity(movie, referenceMovie[0]) * ratings[i].rating * referenceMovie[0].popularity;
+        new_score = similarity(movie, referenceMovie[0]) * (ratings[i].rating - 3) * referenceMovie[0].popularity;
         // console.log(`dans le datasource, new_score vaut ${new_score}`);
         score += new_score;
       });
