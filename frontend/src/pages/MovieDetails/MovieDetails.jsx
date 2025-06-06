@@ -4,13 +4,25 @@ import { useParams } from 'react-router-dom';
 import useFetchMovie from './useFetchMovie';
 import axios from 'axios';
 
+function getCookie(name) {
+  const cookies = document.cookie.split(';');
+  for (let cookie of cookies) {
+    const [key, value] = cookie.trim().split('=');
+    if (key === name) return value ? parseInt(decodeURIComponent(value), 10) : 1;
+  }
+  return 1;
+}
+
 function MovieDetails() {
   const [sliderValue, setSliderValue] = useState(0);
   const [hover, setHover] = useState(null);
   const [loadingRating, setLoadingRating] = useState(true);
   const { movieId } = useParams();
   const { movie } = useFetchMovie(movieId);
-  const userId = 1;
+
+  const userId = getCookie('userId');
+  console.log(userId);
+  // const userId = 1;
 
   // Fetch user's existing rating when component mounts
   useEffect(() => {
@@ -147,9 +159,6 @@ function MovieDetails() {
                   </span>
                 </button>
               ))}
-            </div>
-            <div className="text-base text-gray-400 mt-2">
-              {loadingRating ? "Loading your rating..." : `Your rating: ${sliderValue}/5`}
             </div>
           </div>
         </div>
