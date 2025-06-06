@@ -4,7 +4,6 @@ import axios from 'axios';
 
 
 export function useFetchRelevance(userId){
- 
   const [relevanceList, setRelevanceList] = useState();
 
   function fetchRelevance(){
@@ -33,7 +32,6 @@ export function useFetchRelevance(userId){
   }
 
   useEffect(fetchRelevance,[]);
-  
   return {relevanceList, fetchRelevance};
 }
 

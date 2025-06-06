@@ -7,7 +7,9 @@ export default function Movies({movies}){
       </div>
       <div className='text_container'>
       <h3 className='title'>{movies.title}</h3>
-      <p className='director'>{movies.director} Réalisateur  {movies.release_date.substring(0,4)}</p>
+      <p className='director'>Réalisateur: {movies.director}</p>
+      <p className='director'>{movies.release_date.substring(0,4)}</p>
+
       </div>
     </a>
   </div>)

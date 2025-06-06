@@ -1,29 +1,84 @@
 import './MovieDetails.css';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import useFetchMovie from './useFetchMovie';
 import axios from 'axios';
 
-function handleChange(rating, movieId) {
-  axios
-    .post("http://localhost:8000/ratings/rate", {
-      user_id: 1,
-      movie_id: movieId,
-      rating: rating,
-    })
-    .then((res) => {
-      console.log(res, "La note a été mise à jour");
-    })
-    .catch((error) => {
-      console.log("Erreur", error);
-    });
+function getCookie(name) {
+  const cookies = document.cookie.split(';');
+  for (let cookie of cookies) {
+    const [key, value] = cookie.trim().split('=');
+    if (key === name) return value ? parseInt(decodeURIComponent(value), 10) : 1;
+  }
+  return 1;
 }
 
 function MovieDetails() {
   const [sliderValue, setSliderValue] = useState(0);
+  const [hover, setHover] = useState(null);
+  const [loadingRating, setLoadingRating] = useState(true);
   const { movieId } = useParams();
   const { movie } = useFetchMovie(movieId);
-  const [hover, setHover] = useState(null);
+
+  const userId = getCookie('userId');
+  console.log(userId);
+  // const userId = 1;
+
+  // Fetch user's existing rating when component mounts
+  useEffect(() => {
+    const fetchUserRating = async () => {
+      try {
+        const response = await axios.get(`http://localhost:8000/ratings/rate/${userId}/${movieId}`);
+
+        if (response.data.rating !== null) {
+          setSliderValue(response.data.rating);
+        }
+      } catch (error) {
+        console.error("Error fetching user rating:", error);
+      } finally {
+        setLoadingRating(false);
+      }
+    };
+
+    if (movieId) {
+      fetchUserRating();
+    }
+  }, [movieId]);
+
+  const handleChange = async (rating, movieId) => {
+    try {
+      // If no rating exists, create a new one
+      const response = await axios.post("http://localhost:8000/ratings/rate", {
+        user_id: userId,
+        movie_id: movieId,
+        rating: rating,
+      });
+
+      console.log(response.data, "Rating added successfully");
+
+    } catch (error) {
+      console.error("Error handling rating:", error);
+
+      // If the GET request fails (e.g., 404), we'll just proceed with POST
+      if (error.response && error.response.status !== 404) {
+        // Only show error to user if it's not a "not found" error
+        alert("An error occurred while saving your rating");
+      } else {
+        // Try to create the rating even if the GET failed
+        try {
+          const response = await axios.post("http://localhost:8000/ratings/rate", {
+            user_id: userId,
+            movie_id: movieId,
+            rating: rating,
+          });
+          console.log(response.data, "Rating added successfully after GET failed");
+        } catch (postError) {
+          console.error("Error creating rating:", postError);
+          alert("An error occurred while saving your rating");
+        }
+      }
+    }
+  };
 
   if (!movie) {
     return <div className="text-center py-8 text-white">No movie found</div>;
@@ -97,6 +152,7 @@ function MovieDetails() {
                   onMouseLeave={() => setHover(null)}
                   className="text-4xl sm:text-5xl leading-none focus:outline-none bg-transparent border-none p-0 m-0"
                   style={{ appearance: 'none' }}
+                  disabled={loadingRating}
                 >
                   <span className={(hover ?? sliderValue) >= star ? 'text-yellow-400' : 'text-gray-700'}>
                     ★
