@@ -17,7 +17,7 @@ export function useFetchMovies(moviesQuantity){
       (response) => {
         console.log(response.data.movies,"réponse après requête au backend");
 
-        setMovies(response.data.movies.slice(0,moviesQuantity));
+        setMovies(response.data.movies);
       }
     )
     .catch(
