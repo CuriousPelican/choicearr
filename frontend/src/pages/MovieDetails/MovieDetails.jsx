@@ -78,23 +78,20 @@ function MovieDetails() {
 
   const backdropUrl = `https://image.tmdb.org/t/p/original${movie.backdrop_path}`;
   const posterUrl = `https://image.tmdb.org/t/p/w500/${movie.poster_path}`;
-
   const keywords = movie.keyword_ids ? Object.values(movie.keyword_ids) : [];
 
   return (
     <div className="relative min-h-screen text-white">
+      {/* Blurred zoomed background */}
+      <div
+        className="fixed inset-0 bg-cover bg-center filter blur-md brightness-50 scale-110 -z-10"
+        style={{ backgroundImage: `url(${backdropUrl})` }}
+      />
 
-      {/* Full-page blurred background */}
-<div
-  className="fixed inset-0 bg-cover bg-center filter blur-md brightness-50 scale-110 -z-10"
-  style={{ backgroundImage: `url(${backdropUrl})` }}
-/>
-
-      {/* Main content */}
-      <div className="relative max-w-7xl mx-auto px-4 py-24 flex gap-12">
-
+      {/* Content */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 flex flex-col lg:flex-row gap-12">
         {/* Poster */}
-        <div className="flex-shrink-0 w-96 rounded-3xl shadow-xl overflow-hidden">
+        <div className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:w-96 rounded-3xl shadow-xl overflow-hidden mx-auto lg:mx-0">
           <img
             src={posterUrl}
             alt={movie.title}
@@ -102,19 +99,23 @@ function MovieDetails() {
           />
         </div>
 
-        {/* Movie details */}
-        <div className="flex flex-col justify-start text-gray-300 max-w-3xl">
-          <h1 className="text-6xl font-bold text-white mb-4">{movie.title}</h1>
+        {/* Info */}
+        <div className="flex flex-col justify-start text-gray-300 w-full lg:max-w-3xl">
+          <h1 className="text-5xl sm:text-6xl lg:text-5xl font-extrabold text-white mb-6">
+            {movie.title}
+          </h1>
 
-          <div className="text-2xl font-medium mb-2">
+          <div className="text-xl sm:text-2xl font-medium mb-2">
             <strong>Release:</strong> {new Date(movie.release_date).toLocaleDateString()}
           </div>
 
-          <div className="text-2xl font-medium mb-6">
+          <div className="text-xl sm:text-2xl font-medium mb-6">
             <strong>Rating:</strong> {movie.vote_average.toFixed(1)}/10
           </div>
 
-          <p className="text-xl leading-relaxed font-medium mb-8">{movie.overview}</p>
+          <p className="text-lg sm:text-xl leading-relaxed font-medium mb-8">
+            {movie.overview}
+          </p>
 
           <div className="mb-4 text-lg font-semibold">
             <strong className="text-white">Director:</strong> {movie.director}
@@ -127,7 +128,7 @@ function MovieDetails() {
             </div>
           )}
 
-          {/* Star rating */}
+          {/* Star Rating */}
           <div>
             <label className="block mb-3 font-bold text-white text-2xl">Rate this movie:</label>
             <div className="flex items-center">
@@ -141,7 +142,7 @@ function MovieDetails() {
                   }}
                   onMouseEnter={() => setHover(star)}
                   onMouseLeave={() => setHover(null)}
-                  className="text-5xl leading-none focus:outline-none bg-transparent border-none p-0 m-0"
+                  className="text-4xl sm:text-5xl leading-none focus:outline-none bg-transparent border-none p-0 m-0"
                   style={{ appearance: 'none' }}
                   disabled={loadingRating}
                 >
