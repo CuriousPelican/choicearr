@@ -79,8 +79,7 @@ function handleRegistration(event){
               "Content-Type": "application/json"
             }}
     )
-    .then((response) => {
-        return(<p>Registered succesfully</p>)})
+    .then((response) => {window.location.href = response.data.redirect})
     .catch(function(error){
         console.log({lastname:data.nom,
             email:data.email,

@@ -57,6 +57,7 @@ async function handleLogin(event){
     if (data.prenom===user.data.users[0].firstname && bcrypt.hashSync(data.password,salt)==user.data.users[0].hashedpassword){
         console.log("Connexion succesful")
         const cookie=(user.data.users[0].id)
+        window.location.href = '/';
         return (cookie)
     }
     else{
