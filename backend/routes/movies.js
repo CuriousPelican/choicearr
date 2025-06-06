@@ -14,7 +14,7 @@ router.get('/', function (req, res){
   }
 );
 
-router.get('/:movieId', 
+router.get('/:movieId',
   function(req, res){
     appDataSource
     .getRepository(Movie)
@@ -41,6 +41,8 @@ router.post('/new', function (req, res){
             release_date:req.body.release_date,
             vote_average:req.body.vote_average,
             vote_count:req.body.vote_count,
+            keyword_ids:req.body.keyword_ids,
+            director:req.body.director,
     });
 
     movieRepository
