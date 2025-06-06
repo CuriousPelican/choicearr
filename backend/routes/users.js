@@ -61,6 +61,31 @@ router.get(
   }
 );
 
+router.get('/get_relevance/:userId',
+  (req, res) => {
+    appDataSource
+    .getRepository(UserRelevance)
+    .find({where: {user_id: req.params.userId}})
+    .then((relevanceList) => {
+          res.json({relevance : 
+          relevanceList.map(
+            (object) => {
+              return {
+                id: object.id,
+                movie_id: object.movie_id, 
+                user_id: object.user_id, 
+                relevance: object.relevance,
+              }
+            }
+          )})
+          .status(200); 
+      console.log(relevanceList);
+    
+    })
+    .catch(() => res.json({message: 'Something went wrong'}).status(500));
+  }
+)
+
 router.post('/new', function (req, res) {
   const userRepository = appDataSource.getRepository(User);
   const newUser = userRepository.create({

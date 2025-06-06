@@ -10,7 +10,7 @@ const Movie = new typeorm.EntitySchema({
     title: {
       type: "varchar",
     },
-    release_date: { 
+    release_date: {
       type: "date",
     },
     overview: {
@@ -34,8 +34,7 @@ const Movie = new typeorm.EntitySchema({
       default: "en",
     },
     genre_ids: {
-      type: "int",
-      array: true,
+      type: "simple-json",
       nullable: true,
     },
     popularity: {
@@ -49,6 +48,14 @@ const Movie = new typeorm.EntitySchema({
       type: "int",
       default: 0,
     },
+    keyword_ids: {
+      type: "simple-json",
+      nullable: true,
+    },
+    director: {
+      type: "varchar",
+      nullable: true,
+    }
   },
 });
 
