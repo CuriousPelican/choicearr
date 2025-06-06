@@ -61,7 +61,7 @@ function Home() {
   )
   .filter((movie) => showAdultContent? true : !(movie.adult))
   .sort(getSortingFunction(sortingMethod))
-  
+
 
 
 
