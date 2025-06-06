@@ -11,7 +11,7 @@ function Home() {
   const [movieQuantity,setMovieQuantity]=useState(20)
   const [movieName, setMovieName] = useState(''); 
   const [showAdultContent, setShowAdultContent] = useState(false);
-  const [sortingMethod, setSortingMethod] = useState('most_relevant');
+  const [sortingMethod, setSortingMethod] = useState('most_popular');
   const {movies, fetchMovies} = useFetchMovies(movieQuantity);
   const {relevanceList, fetchRelevance} = useFetchRelevance(userId);
 
@@ -23,7 +23,7 @@ function Home() {
     
     switch(sortingMethod){
       case 'most_relevant':
-        return (movie1, movie2) => {
+        return function (movie1, movie2) {
           if(relevanceList){
             // console.log(`relevanceList: ${relevanceList}, ${relevanceList.length}`);
             const movie1_relevance = relevanceList.filter((entry) => entry.movie_id == movie1.id);
@@ -33,11 +33,14 @@ function Home() {
             const relevance1 = movie1_relevance? movie1_relevance[0].relevance : 0;
             const relevance2 = movie2_relevance? movie2_relevance[0].relevance : 0;
 
-            console.log(relevance1);
+            // console.log(`relevance1 : ${relevance1}`);
+            // console.log(`relevance2 : ${relevance2}`);
 
-            relevance2 - relevance1;
+            console.log(`on renvoie le score ${relevance2 - relevance1}`);
+
+            return (relevance2 - relevance1);
           }
-          else return movie2.popularity - movie1.popularity;
+          //else return movie2.popularity - movie1.popularity;
         };
         break;
       case 'most_recent':
