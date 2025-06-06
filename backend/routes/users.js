@@ -101,6 +101,7 @@ router.post('/new', function (req, res) {
       res.status(201).json({
         message: 'User successfully created',
         id: savedUser.id,
+        redirect: '/login'
       });
     })
     .catch(function (error) {
