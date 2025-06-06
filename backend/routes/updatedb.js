@@ -4,6 +4,7 @@ import { appDataSource } from '../datasource.js';
 import Movie from '../entities/movie.js';
 import pLimit from 'p-limit';
 
+
 const router = express.Router();
 const TMDB_HEADERS = {
   accept: 'application/json',
@@ -16,7 +17,7 @@ async function updateMovies(req, res) {
 
   await appDataSource.getRepository(Movie).clear();
 
-  const nb_pages = 2;
+  const nb_pages = 50;
   const allMovies = [];
 
   const limit = pLimit(5); // Limit concurrent movie detail fetches
