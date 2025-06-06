@@ -1,3 +1,26 @@
+.top-right-buttons {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  display: flex;
+  gap: 15px;
+}
+
+.nav-button {
+  background-color: #282c34;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-family: 'Roboto', sans-serif;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-button:hover {
+  background-color: #444;
+}
+
 .App {
   text-align: center;
 }
@@ -47,14 +70,13 @@
 }
 
 .titleHome {
-  text-align: left;
-  padding-left: 10px;
-  font-size: xx-large;
-  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
-    'Lucida Sans', Arial, sans-serif;
-  padding-left: 30px;
-  font-weight: 500;
-  padding-top: 15px;
+  text-align: center;
+  font-size: 5rem;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400; /* Anton is already bold */
+  margin-top: 80px;
+  margin-bottom: 80px;
+  color: #282c34;
 }
 
 .searchbar {
@@ -84,8 +106,7 @@
   font-size: large;
 }
 .adult-filter {
-  font-weight: 600;
-  color: aliceblue;
+  font-weight: 500;
 }
 
 @media (max-width: 800px) {
