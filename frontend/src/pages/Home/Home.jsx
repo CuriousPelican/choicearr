@@ -25,18 +25,17 @@ function Home() {
       case 'most_relevant':
         return (movie1, movie2) => {
           if(relevanceList){
-            console.log(`relevanceList: ${relevanceList}, ${relevanceList.length}`);
-            // const movie1_relevance = relevanceList.filter((entry) => entry.movie_id == movie1.id);
-            // const movie2_relevance = relevanceList.filter((entry) => entry.movie_id == movie2.id);
-            //
-            // console.log(movie1_relevance);
-            //
-            // const relevance1 = movie1_relevance? movie1_relevance[0].relevance : 0;
-            // const relevance2 = movie2_relevance? movie2_relevance[0].relevance : 0;
-            //
-            // console.log(relevanceList.filter((entry) => entry.movie_id == movie1.id));
-            //relevance2 - relevance1;
-            return 0;
+            // console.log(`relevanceList: ${relevanceList}, ${relevanceList.length}`);
+            const movie1_relevance = relevanceList.filter((entry) => entry.movie_id == movie1.id);
+            const movie2_relevance = relevanceList.filter((entry) => entry.movie_id == movie2.id);
+
+
+            const relevance1 = movie1_relevance? movie1_relevance[0].relevance : 0;
+            const relevance2 = movie2_relevance? movie2_relevance[0].relevance : 0;
+
+            console.log(relevance1);
+
+            relevance2 - relevance1;
           }
           else return movie2.popularity - movie1.popularity;
         };
