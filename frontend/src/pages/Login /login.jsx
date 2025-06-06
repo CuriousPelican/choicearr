@@ -51,12 +51,13 @@ async function handleLogin(event){
 
     const data = Object.fromEntries(formData.entries());
     const user= await axios
-    .get(`http://localhost:8000/users/login/${data.prenom}`)
+    .get(`${import.meta.env.VITE_BACKEND_URL}/users/login/${data.prenom}`)
     .catch(error=>console.log(error,"User is not in database"))
 
     if (data.prenom===user.data.users[0].firstname && bcrypt.hashSync(data.password,salt)==user.data.users[0].hashedpassword){
         console.log("Connexion succesful")
         const userId=(user.data.users[0].id)
+        window.location.href = '/';
         document.cookie = `userId=${userId}; path=/; SameSite=Lax;`;
     }
     else{
