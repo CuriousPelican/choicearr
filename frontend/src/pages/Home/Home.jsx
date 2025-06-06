@@ -79,37 +79,47 @@ function Home() {
 
 
   return (
-      
-      <div className="App">
+    <div className="App">
+      <div className="top-right-buttons">
+        <a href="/login" className="nav-button">Login</a>
+        <a href="/register" className="nav-button">Register</a>
+      </div>
+
       <div className='background'>
-      <h1 className='titleHome'>Discover film and explore series</h1>
-      <div className='searchbar'>
-      <input
-        type="text"
-        value={movieName}
-        onChange={event => setMovieName(event.target.value)}
-        placeholder="Rechercher un film..."
-        className='search'
-      />
+        <h1 className='titleHome'>Welcome to Choicearr</h1>
 
-      <label htmlFor="sorting" className='tri'>Tri par:</label>
-      
-      
-      <label  htmlFor="adult_filter" className='adult-filter'>Afficher le contenu adulte</label>
-      <select onChange={(event) => setSortingMethod(event.target.value)} className='filtre'>
-        <option value='most_popular'>Popularité</option>
-        <option value='most_relevant'>Pertinence</option>
-        <option value='most_recent'>Date de sortie</option>
-        <option value='most_reviewed'>Nombre d'avis</option>
-        <option value='most_liked'>Note moyenne</option>
+        <div className='searchbar'>
+          <input
+            type="text"
+            value={movieName}
+            onChange={event => setMovieName(event.target.value)}
+            placeholder="Rechercher un film..."
+            className='search'
+          />
 
-      </select>
-      <input type="checkbox" onChange={() => setShowAdultContent(!showAdultContent)}/>
+          <label htmlFor="sorting" className='tri'>Tri par:</label>
+
+          <label htmlFor="adult_filter" className='adult-filter'>Afficher le contenu adulte</label>
+
+          <select onChange={(event) => setSortingMethod(event.target.value)} className='filtre'>
+            <option value='most_popular'>Popularité</option>
+            <option value='most_relevant'>Pertinence</option>
+            <option value='most_recent'>Date de sortie</option>
+            <option value='most_reviewed'>Nombre d'avis</option>
+            <option value='most_liked'>Note moyenne</option>
+          </select>
+
+          <input type="checkbox" onChange={() => setShowAdultContent(!showAdultContent)} />
+        </div>
       </div>
+
+      <div className="movies">
+        {filteredMovies.map((movie) => <Movies movies={movie} />)}
       </div>
-      <div className="movies">{filteredMovies.map((movie)=><Movies movies={movie}></Movies>)}</div>
-      <button className='buttonStyle' onClick={()=>{changeMovieQuantity();
-      }}>Voir plus</button>
+
+      <button className='buttonStyle' onClick={changeMovieQuantity}>
+        Voir plus
+      </button>
     </div>
   );
 }
