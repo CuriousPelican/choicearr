@@ -69,7 +69,7 @@ function Home() {
       
       <div className="App">
       <div className='background'>
-      <h1>Discover film and explore series</h1>
+      <h1 className='titleHome'>Discover film and explore series</h1>
       <div className='searchbar'>
       <input
         type="text"
