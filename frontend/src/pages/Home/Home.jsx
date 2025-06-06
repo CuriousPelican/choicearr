@@ -9,9 +9,9 @@ function getCookie(name) {
   const cookies = document.cookie.split(';');
   for (let cookie of cookies) {
     const [key, value] = cookie.trim().split('=');
-    if (key === name) return value ? parseInt(decodeURIComponent(value), 10) : 1;
+    if (key === name) return value ? parseInt(decodeURIComponent(value), 10) : 0;
   }
-  return 1;
+  return 0;
 }
 const userId = getCookie('userId');
 console.log(userId);

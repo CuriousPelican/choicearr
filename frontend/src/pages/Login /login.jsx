@@ -48,7 +48,7 @@ export default function Login() {
 async function handleLogin(event){
     event.preventDefault();
     const formData=new FormData(event.target)
-    
+
     const data = Object.fromEntries(formData.entries());
     const user= await axios
     .get(`http://localhost:8000/users/login/${data.prenom}`)
@@ -56,8 +56,8 @@ async function handleLogin(event){
 
     if (data.prenom===user.data.users[0].firstname && bcrypt.hashSync(data.password,salt)==user.data.users[0].hashedpassword){
         console.log("Connexion succesful")
-        const cookie=(user.data.users[0].id)
-        return (cookie)
+        const userId=(user.data.users[0].id)
+        document.cookie = `userId=${userId}; path=/; SameSite=Lax;`;
     }
     else{
         console.log("Connection refused")
