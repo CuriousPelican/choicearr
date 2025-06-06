@@ -70,7 +70,7 @@ function handleRegistration(event){
     console.log(formData)
     const data = Object.fromEntries(formData.entries());
     axios
-    .post("http://localhost:8000/users/new",
+    .post(`${import.meta.env.VITE_BACKEND_URL}/users/new`,
         {lastname:data.nom,
          email:data.email,
          firstname:data.prenom,
