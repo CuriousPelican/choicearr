@@ -32,7 +32,7 @@ Features possibles:
 Bugs/ToDo:
 
 - recherche que parmi les films affiches
-- informer et bloquer la maj du banckend losrqu'il tourne
+- informer et bloquer la maj du backend losrqu'il tourne
 - passer en env API key
 - style
 - pertinence

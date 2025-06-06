@@ -17,7 +17,7 @@ async function updateMovies(req, res) {
 
   await appDataSource.getRepository(Movie).clear();
 
-  const nb_pages = 5;
+  const nb_pages = 15;
   const allMovies = [];
 
   const limit = pLimit(5); // Limit concurrent movie detail fetches
