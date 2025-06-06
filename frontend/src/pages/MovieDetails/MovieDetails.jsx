@@ -2,7 +2,22 @@ import './MovieDetails.css';
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import useFetchMovie from './useFetchMovie'
+import axios from 'axios';
 
+function handleChange(rating,movieId){
+    axios
+    .post("http://localhost:8000/ratings/rate",{
+      user_id:1,
+      movie_id:movieId,
+      rating:rating,
+    })
+    .then(function(res){
+      console.log(res,"La note a été mise à jour")
+    })
+    .catch(function(error){
+      console.log("Erreur", error)
+    })
+}
 function MovieDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -44,12 +59,16 @@ function MovieDetails() {
           <div className="mb-4">
             <span className="font-bold">Rating:</span> {movie.vote_average}/10
           </div>
-    <p></p>
-
-
+          
+          <div class="slidecontainer">
+          <input type="range" min="1" defaultValue="1" max="5" className="slider" id="myRange"
+          onChange={()=>handleChange(document.getElementById("myRange").value,movieId)}/>
+        </div>  
         </div>
       </div>
+  
     </div>
+    
   );
 };
 
