@@ -56,12 +56,6 @@ h1 {
   font-weight: 500;
   padding-top: 15px;
 }
-.background {
-  margin-top: 10px;
-  display: block;
-  background-image: url('../../../images/Capture\ d’écran\ 2025-06-05\ à\ 1\ \(1\).png');
-  height: 200px;
-}
 
 .searchbar {
   padding-left: 30px;
