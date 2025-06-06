@@ -6,13 +6,9 @@ import axios from 'axios';
 
 function MovieDetails() {
   const [sliderValue, setSliderValue] = useState(0);
-<<<<<<< Updated upstream
-  const movieId = useParams().movieId;
-=======
   const [hover, setHover] = useState(null);
   const [loadingRating, setLoadingRating] = useState(true);
   const { movieId } = useParams();
->>>>>>> Stashed changes
   const { movie } = useFetchMovie(movieId);
   const userId = 1;
 
